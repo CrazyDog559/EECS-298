@@ -1,0 +1,61 @@
+% EECS 298 Final Project Proposal -- ACM conference template (sigconf, double column)
+% Compile with pdfLaTeX (Overleaf has acmart built in)
+\documentclass[sigconf,nonacm]{acmart}
+
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\pagestyle{plain}
+
+\begin{document}
+
+\title{CUDA2HLS: Compiling CNN CUDA Kernels into Optimized Vitis HLS for the AMD Kria KR260}
+\subtitle{EECS 298 Final Project Proposal (Fall 2026)}
+
+\author{Andrew Wan}
+\affiliation{\institution{University of California, Irvine}\city{Irvine}\state{CA}\country{USA}}
+\author{Austin Harlow}
+\affiliation{\institution{University of California, Irvine}\city{Irvine}\state{CA}\country{USA}}
+\author{Gerardo [Last Name]}
+\affiliation{\institution{University of California, Irvine}\city{Irvine}\state{CA}\country{USA}}
+\author{Kian [Last Name]}
+\affiliation{\institution{University of California, Irvine}\city{Irvine}\state{CA}\country{USA}}
+\renewcommand{\shortauthors}{Wan et al.}
+
+\begin{abstract}
+Many developers write deep learning code in CUDA, but FPGAs can offer lower latency and better energy efficiency for inference, especially on edge devices. Moving CUDA code to an FPGA usually means rewriting it in high-level synthesis (HLS) by hand. That takes hardware knowledge: how to lay out memory, which pragmas to use, and how to connect the processor to the programmable logic. We propose a compiler flow that converts a restricted set of CUDA kernels used in CNN inference (convolution, depthwise convolution, and matrix multiplication) into optimized Vitis HLS code for the AMD Kria KR260. The flow uses Clang to lower CUDA to LLVM IR, then maps GPU constructs (thread and block indices, shared memory) onto loop nests and on-chip buffers, and inserts HLS pragmas (pipelining, unrolling, array partitioning) with a rule-based optimization pass. We will compare the generated designs against hand-tuned HLS versions of the same kernels in latency, initiation interval, and resource use, to measure how much performance an automatic flow gives up in exchange for less developer effort.
+\end{abstract}
+\maketitle
+
+\section{Introduction and Motivation}
+Deep learning inference now runs everywhere, from data centers to cameras, robots, and drones. In CNNs, convolution layers account for over 90\% of the computation~\cite{zhang2015optimizing}, so how those loops map onto hardware largely sets performance. GPUs handle this work with high throughput, but they draw a lot of power, and their performance relies on batching many inputs. FPGAs take a different approach: the logic can be configured into a custom, deeply pipelined datapath with fine-grained parallelism and predictable latency, and it can be reprogrammed when the model changes. SoC FPGAs such as the AMD Kria K26, used on the KR260 board, combine a quad-core Arm Cortex-A53 with programmable logic that has 1,248 DSP slices and 26.6~Mb of on-chip memory~\cite{amdkr260}. That makes them a practical platform for edge inference.
+
+The problem is programmability. CUDA has become the standard way to write parallel code for deep learning, and many students and engineers are learning it now. FPGAs, by contrast, are usually programmed in an HDL or in HLS. HLS raises the level of abstraction to C/C++, but good results still depend on hardware knowledge. The designer has to pipeline loops, unroll them to the right degree, partition arrays so the unrolled loop gets enough memory ports (each block RAM has only two), and define the interfaces between the processor and the programmable logic. A direct line-by-line port of a CUDA kernel usually synthesizes into a slow, mostly sequential design.
+
+The two programming models also express parallelism differently. A CUDA kernel describes the work of one thread and launches thousands of them, indexed by \texttt{blockIdx} and \texttt{threadIdx}, with shared memory and barriers for cooperation inside a block. HLS expresses the same parallelism through loop nests, pragmas, and explicitly sized on-chip buffers. Converting one to the other requires turning thread blocks into loops, mapping GPU memory spaces onto block RAM and external memory, and choosing pragmas that fit the target device. FCUDA~\cite{papakonstantinou2009fcuda} showed that this conversion can be automated for CUDA kernels that follow a regular structure, but it targeted an earlier HLS tool and FPGA generation, not today's Vitis HLS flow or SoC FPGAs like the Kria.
+
+This project asks: \emph{can a compiler flow automatically turn the CUDA kernels that CNN inference relies on into Vitis HLS designs for the Kria KR260 that come close to hand-tuned HLS?} We limit the scope to convolution, depthwise convolution, and matrix multiplication, the main building blocks of CNN inference. This keeps the conversion tractable while still covering most of the computation in real networks. We will build the flow on Clang and LLVM~\cite{lattner2004llvm}, write hand-tuned HLS versions of the same kernels as a baseline, and measure the gap between the two. The goal is not to beat hand-written HLS. It is to show that a CUDA programmer can get reasonable FPGA performance without becoming an FPGA expert, trading some performance for much less development time.
+
+\section{Related Work}
+% TODO (Austin)
+
+\section{Proposed Approach}
+% TODO (Austin)
+
+\section{Tentative Timeline}
+% TODO
+
+\section{Work Assignments}
+\begin{itemize}
+\item \textbf{Austin Harlow:} CUDA-to-LLVM IR converter and optimizer.
+\item \textbf{Andrew Wan:} hand-tuned Vitis HLS C++ test kernels for the Kria KR260.
+\item \textbf{[Name]:} CUDA test kernels, modified to fit the supported subset.
+\item \textbf{[Name]:} LLVM IR to Vitis HLS (building AMD's open-source HLS front end).
+\end{itemize}
+
+\begin{thebibliography}{4}
+\bibitem{amdkr260} AMD. Kria KR260 Robotics Starter Kit. \url{https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html}.
+\bibitem{lattner2004llvm} C.~Lattner and V.~Adve. 2004. LLVM: A Compilation Framework for Lifelong Program Analysis \& Transformation. In \emph{Proc. International Symposium on Code Generation and Optimization (CGO '04)}. IEEE.
+\bibitem{papakonstantinou2009fcuda} A.~Papakonstantinou, K.~Gururaj, J.~A.~Stratton, D.~Chen, J.~Cong, and W.-m.~W.~Hwu. 2009. FCUDA: Enabling Efficient Compilation of CUDA Kernels onto FPGAs. In \emph{Proc. IEEE Symposium on Application Specific Processors (SASP '09)}. IEEE.
+\bibitem{zhang2015optimizing} C.~Zhang, P.~Li, G.~Sun, Y.~Guan, B.~Xiao, and J.~Cong. 2015. Optimizing FPGA-based Accelerator Design for Deep Convolutional Neural Networks. In \emph{Proc. ACM/SIGDA International Symposium on Field-Programmable Gate Arrays (FPGA '15)}. ACM, 161--170.
+\end{thebibliography}
+
+\end{document}
