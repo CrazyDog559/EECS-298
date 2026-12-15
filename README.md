@@ -6,6 +6,7 @@ here is a snapshot of the team's repository, combining its branches.
 | Folder | Contents |
 |--------|----------|
 | [project_proposal](project_proposal) | [Submitted proposal (PDF)](project_proposal/project_proposal.pdf) and an early LaTeX draft |
+| [final_report](final_report) | [Final report (PDF)](final_report/final_report.pdf) |
 | [cuda](cuda/README.md) | CUDA kernels and toolchain setup |
 | [hls](hls/README.md) | Hand-written Vitis HLS baseline, converter checks, synthesis results |
 | [llvm-hls-optimizer](llvm-hls-optimizer/README.md) | Converter from CUDA LLVM IR to HLS |
