@@ -1,0 +1,239 @@
+
+
+================================================================
+== Synthesis Summary Report of 'matmul'
+================================================================
++ General Information: 
+    * Date:           Wed Dec  2 16:15:57 2026
+    * Version:        2025.2 (Build 6295257 on Nov 12 2025)
+    * Project:        matmul
+    * Solution:       converter (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xck26-sfvc784-2LV-c
+    
+
+* Performance & Resource Estimates: 
++------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+----------+---------+------------+------------+-----+
+|               Modules              | Issue|               | Iteration|         | Trip |          |       Latency       |      |          |         |            |            |     |
+|               & Loops              | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|    (ns)   | Slack|   BRAM   |   DSP   |     FF     |     LUT    | URAM|
++------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+----------+---------+------------+------------+-----+
+|+ matmul                            |     -|              -|         -|      930|     -|        no|      929|  4.645e+03|  0.00|  65 (22%)|  80 (6%)|  13098 (5%)|  10031 (8%)|    -|
+| + matmul_Pipeline_VITIS_LOOP_47_1  |     -|              -|         -|        -|     -|       yes|      259|  1.295e+03|  0.00|         -|        -|    65 (~0%)|    82 (~0%)|    -|
+|  o VITIS_LOOP_47_1                 |     -|              -|         3|        1|   256|       yes|      257|  1.285e+03|  3.65|         -|        -|           -|           -|    -|
+| + matmul_Pipeline_VITIS_LOOP_48_2  |     -|              -|         -|        -|     -|       yes|      259|  1.295e+03|  0.00|         -|        -|    65 (~0%)|    82 (~0%)|    -|
+|  o VITIS_LOOP_48_2                 |     -|              -|         3|        1|   256|       yes|      257|  1.285e+03|  3.65|         -|        -|           -|           -|    -|
+| + matmul_Pipeline_VITIS_LOOP_50_3  |     -|              -|         -|        -|     -|       yes|      392|  1.960e+03|  0.20|         -|  80 (6%)|  10513 (4%)|   6727 (5%)|    -|
+|  o VITIS_LOOP_50_3                 |     -|              -|       136|        1|   256|       yes|      390|  1.950e+03|  3.65|         -|        -|           -|           -|    -|
+| + matmul_Pipeline_VITIS_LOOP_55_4  |     -|              -|         -|        -|     -|       yes|      259|  1.295e+03|  0.00|         -|        -|    46 (~0%)|    82 (~0%)|    -|
+|  o VITIS_LOOP_55_4                 |     -|              -|         3|        1|   256|       yes|      257|  1.285e+03|  3.65|         -|        -|           -|           -|    -|
++------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+----------+---------+------------+------------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | READ_ONLY  | 32 -> 32   | 64            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
+| m_axi_gmem1 | READ_ONLY  | 32 -> 32   | 64            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
+| m_axi_gmem2 | WRITE_ONLY | 32 -> 32   | 64            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          |                   |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | a_1      | 0x10   | 32    | W      | Data signal of a                 |                                                                      |
+| s_axi_control | a_2      | 0x14   | 32    | W      | Data signal of a                 |                                                                      |
+| s_axi_control | b_1      | 0x1c   | 32    | W      | Data signal of b                 |                                                                      |
+| s_axi_control | b_2      | 0x20   | 32    | W      | Data signal of b                 |                                                                      |
+| s_axi_control | c_1      | 0x28   | 32    | W      | Data signal of c                 |                                                                      |
+| s_axi_control | c_2      | 0x2c   | 32    | W      | Data signal of c                 |                                                                      |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+---------------+
+| Argument | Direction | Datatype      |
++----------+-----------+---------------+
+| a        | in        | float const * |
+| b        | in        | float const * |
+| c        | out       | float*        |
++----------+-----------+---------------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+-------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                       |
++----------+---------------+-----------+----------+-------------------------------+
+| a        | m_axi_gmem0   | interface |          | channel=0                     |
+| a        | s_axi_control | register  | offset   | name=a_1 offset=0x10 range=32 |
+| a        | s_axi_control | register  | offset   | name=a_2 offset=0x14 range=32 |
+| b        | m_axi_gmem1   | interface |          | channel=0                     |
+| b        | s_axi_control | register  | offset   | name=b_1 offset=0x1c range=32 |
+| b        | s_axi_control | register  | offset   | name=b_2 offset=0x20 range=32 |
+| c        | m_axi_gmem2   | interface |          | channel=0                     |
+| c        | s_axi_control | register  | offset   | name=c_1 offset=0x28 range=32 |
+| c        | s_axi_control | register  | offset   | name=c_2 offset=0x2c range=32 |
++----------+---------------+-----------+----------+-------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+--------+-------+-----------------+-----------------------------------------------------+
+| HW Interface | Direction | Length | Width | Loop            | Loop Location                                       |
++--------------+-----------+--------+-------+-----------------+-----------------------------------------------------+
+| m_axi_gmem0  | read      | 256    | 32    | VITIS_LOOP_47_1 | C:/eecs298/hls/converter_vitis/matmul/top.cpp:47:20 |
+| m_axi_gmem1  | read      | 256    | 32    | VITIS_LOOP_48_2 | C:/eecs298/hls/converter_vitis/matmul/top.cpp:48:20 |
+| m_axi_gmem2  | write     | 256    | 32    | VITIS_LOOP_55_4 | C:/eecs298/hls/converter_vitis/matmul/top.cpp:55:20 |
++--------------+-----------+--------+-------+-----------------+-----------------------------------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+-----------------------------------------------------+-----------+--------------+--------+-----------------+-----------------------------------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location                                     | Direction | Burst Status | Length | Loop            | Loop Location                                       | Resolution | Problem                                                                                                 |
++--------------+----------+-----------------------------------------------------+-----------+--------------+--------+-----------------+-----------------------------------------------------+------------+---------------------------------------------------------------------------------------------------------+
+| m_axi_gmem0  | a        | C:/eecs298/hls/converter_vitis/matmul/top.cpp:47:78 | read      | Widen Fail   |        | VITIS_LOOP_47_1 | C:/eecs298/hls/converter_vitis/matmul/top.cpp:47:20 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem0  | a        | C:/eecs298/hls/converter_vitis/matmul/top.cpp:47:78 | read      | Inferred     | 256    | VITIS_LOOP_47_1 | C:/eecs298/hls/converter_vitis/matmul/top.cpp:47:20 |            |                                                                                                         |
+| m_axi_gmem1  | b        | C:/eecs298/hls/converter_vitis/matmul/top.cpp:48:78 | read      | Widen Fail   |        | VITIS_LOOP_48_2 | C:/eecs298/hls/converter_vitis/matmul/top.cpp:48:20 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem1  | b        | C:/eecs298/hls/converter_vitis/matmul/top.cpp:48:78 | read      | Inferred     | 256    | VITIS_LOOP_48_2 | C:/eecs298/hls/converter_vitis/matmul/top.cpp:48:20 |            |                                                                                                         |
+| m_axi_gmem2  | c        | C:/eecs298/hls/converter_vitis/matmul/top.cpp:55:55 | write     | Widen Fail   |        | VITIS_LOOP_55_4 | C:/eecs298/hls/converter_vitis/matmul/top.cpp:55:20 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem2  | c        | C:/eecs298/hls/converter_vitis/matmul/top.cpp:55:55 | write     | Inferred     | 256    | VITIS_LOOP_55_4 | C:/eecs298/hls/converter_vitis/matmul/top.cpp:55:20 |            |                                                                                                         |
++--------------+----------+-----------------------------------------------------+-----------+--------------+--------+-----------------+-----------------------------------------------------+------------+---------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------------------+-----+--------+-------------+-------+---------+---------+
+| Name                                  | DSP | Pragma | Variable    | Op    | Impl    | Latency |
++---------------------------------------+-----+--------+-------------+-------+---------+---------+
+| + matmul                              | 80  |        |             |       |         |         |
+|  + matmul_Pipeline_VITIS_LOOP_47_1    | 0   |        |             |       |         |         |
+|    icmp_ln47_fu_92_p2                 |     |        | icmp_ln47   | seteq | auto    | 0       |
+|    add_ln47_fu_98_p2                  |     |        | add_ln47    | add   | fabric  | 0       |
+|  + matmul_Pipeline_VITIS_LOOP_48_2    | 0   |        |             |       |         |         |
+|    icmp_ln48_fu_92_p2                 |     |        | icmp_ln48   | seteq | auto    | 0       |
+|    add_ln48_fu_98_p2                  |     |        | add_ln48    | add   | fabric  | 0       |
+|  + matmul_Pipeline_VITIS_LOOP_50_3    | 80  |        |             |       |         |         |
+|    icmp_ln50_fu_630_p2                |     |        | icmp_ln50   | seteq | auto    | 0       |
+|    i_2_fu_636_p2                      |     |        | i_2         | add   | fabric  | 0       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U23  | 3   |        | mul5_i_i    | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U7  | 2   |        | sum         | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U24  | 3   |        | mul5_i_i_1  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U8  | 2   |        | sum_1       | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U25  | 3   |        | mul5_i_i_2  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U9  | 2   |        | sum_2       | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U26  | 3   |        | mul5_i_i_3  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U10 | 2   |        | sum_3       | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U27  | 3   |        | mul5_i_i_4  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U11 | 2   |        | sum_4       | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U28  | 3   |        | mul5_i_i_5  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U12 | 2   |        | sum_5       | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U29  | 3   |        | mul5_i_i_6  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U13 | 2   |        | sum_6       | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U30  | 3   |        | mul5_i_i_7  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U14 | 2   |        | sum_7       | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U31  | 3   |        | mul5_i_i_8  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U15 | 2   |        | sum_8       | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U32  | 3   |        | mul5_i_i_9  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U16 | 2   |        | sum_9       | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U33  | 3   |        | mul5_i_i_s  | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U17 | 2   |        | sum_10      | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U34  | 3   |        | mul5_i_i_10 | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U18 | 2   |        | sum_11      | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U35  | 3   |        | mul5_i_i_11 | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U19 | 2   |        | sum_12      | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U36  | 3   |        | mul5_i_i_12 | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U20 | 2   |        | sum_13      | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U37  | 3   |        | mul5_i_i_13 | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U21 | 2   |        | sum_14      | fadd  | fulldsp | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U38  | 3   |        | mul5_i_i_14 | fmul  | maxdsp  | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U22 | 2   |        | sum_15      | fadd  | fulldsp | 7       |
+|  + matmul_Pipeline_VITIS_LOOP_55_4    | 0   |        |             |       |         |         |
+|    icmp_ln55_fu_97_p2                 |     |        | icmp_ln55   | seteq | auto    | 0       |
+|    add_ln55_fu_103_p2                 |     |        | add_ln55    | add   | fabric  | 0       |
++---------------------------------------+-----+--------+-------------+-------+---------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++---------------------------+--------------+-----------+------+------+--------+-----------------------+------+---------+------------------+
+| Name                      | Usage        | Type      | BRAM | URAM | Pragma | Variable              | Impl | Latency | Bitwidth, Depth, |
+|                           |              |           |      |      |        |                       |      |         | Banks            |
++---------------------------+--------------+-----------+------+------+--------+-----------------------+------+---------+------------------+
+| + matmul                  |              |           | 65   | 0    |        |                       |      |         |                  |
+|   control_s_axi_U         | interface    | s_axilite |      |      |        |                       |      |         |                  |
+|   gmem0_m_axi_U           | interface    | m_axi     | 2    |      |        |                       |      |         |                  |
+|   gmem1_m_axi_U           | interface    | m_axi     | 2    |      |        |                       |      |         |                  |
+|   gmem2_m_axi_U           | interface    | m_axi     |      |      |        |                       |      |         |                  |
+|   kernel_args_in_vals_U   | rom_np array |           | 2    |      |        | kernel_args_in_vals   | auto | 1       | 32, 256, 1       |
+|   kernel_args_in_vals_1_U | rom_np array |           | 2    |      |        | kernel_args_in_vals_1 | auto | 1       | 32, 256, 1       |
+|   kernel_args_out_vals_U  | ram_1p array |           | 2    |      |        | kernel_args_out_vals  | auto | 1       | 32, 256, 1       |
++---------------------------+--------------+-----------+------+------+--------+-----------------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++----------+---------+--------------------------------------------------------------------------------------------------------------------------------+-------------------------------+
+| Type     | Options | Location                                                                                                                       | Inferred From                 |
++----------+---------+--------------------------------------------------------------------------------------------------------------------------------+-------------------------------+
+| PIPELINE |         | loop VITIS_LOOP_47_1 (C:/eecs298/hls/converter_vitis/matmul/top.cpp:47:20) in matmul (../../converter_vitis/matmul/top.cpp:47) | syn.compile.pipeline_loops=64 |
+| PIPELINE |         | loop VITIS_LOOP_48_2 (C:/eecs298/hls/converter_vitis/matmul/top.cpp:48:20) in matmul (../../converter_vitis/matmul/top.cpp:48) | syn.compile.pipeline_loops=64 |
+| PIPELINE |         | loop VITIS_LOOP_50_3 (C:/eecs298/hls/converter_vitis/matmul/top.cpp:50:20) in matmul (../../converter_vitis/matmul/top.cpp:50) | syn.compile.pipeline_loops=64 |
+| PIPELINE |         | loop VITIS_LOOP_55_4 (C:/eecs298/hls/converter_vitis/matmul/top.cpp:55:20) in matmul (../../converter_vitis/matmul/top.cpp:55) | syn.compile.pipeline_loops=64 |
++----------+---------+--------------------------------------------------------------------------------------------------------------------------------+-------------------------------+
+
+* Valid Pragma Syntax
++-----------------+----------------------------------------------------------+----------------------------------------------------------------------------+
+| Type            | Options                                                  | Location                                                                   |
++-----------------+----------------------------------------------------------+----------------------------------------------------------------------------+
+| INLINE          |                                                          | in __cuda_kernel (../../converter_vitis/matmul/kernel.cpp:8)               |
+| UNROLL          | factor=1                                                 | in converter_main_unused (../../converter_vitis/matmul/main_vitis.cpp:154) |
+| INTERFACE       | mode=m_axi port=a offset=slave bundle=gmem0 depth=256    | in matmul (../../converter_vitis/matmul/top.cpp:30)                        |
+| INTERFACE       | mode=m_axi port=b offset=slave bundle=gmem1 depth=256    | in matmul (../../converter_vitis/matmul/top.cpp:31)                        |
+| INTERFACE       | mode=m_axi port=c offset=slave bundle=gmem2 depth=256    | in matmul (../../converter_vitis/matmul/top.cpp:32)                        |
+| INTERFACE       | mode=s_axilite port=a bundle=control                     | in matmul (../../converter_vitis/matmul/top.cpp:33)                        |
+| INTERFACE       | mode=s_axilite port=b bundle=control                     | in matmul (../../converter_vitis/matmul/top.cpp:34)                        |
+| INTERFACE       | mode=s_axilite port=c bundle=control                     | in matmul (../../converter_vitis/matmul/top.cpp:35)                        |
+| INTERFACE       | mode=s_axilite port=return bundle=control                | in matmul (../../converter_vitis/matmul/top.cpp:36)                        |
+| ARRAY_PARTITION | variable=kernel_args.in_vals type=cyclic factor=1 dim=2  | in matmul (../../converter_vitis/matmul/top.cpp:44)                        |
+| ARRAY_PARTITION | variable=kernel_args.out_vals type=cyclic factor=1 dim=2 | in matmul (../../converter_vitis/matmul/top.cpp:45)                        |
+| UNROLL          | factor=1                                                 | in matmul (../../converter_vitis/matmul/top.cpp:51)                        |
++-----------------+----------------------------------------------------------+----------------------------------------------------------------------------+
+
+

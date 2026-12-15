@@ -1,0 +1,23 @@
+EECS 298 - Windows steps: synthesize the converter's designs (Vitis 2025.2)
+=========================================================================
+
+Same setup as the baseline run. This zip adds converter_vitis\ and two scripts to the
+C:\eecs298\hls folder you already have.
+
+1. Extract this zip to C:\eecs298 (same as last time). If Windows asks about replacing
+   files, choose "Replace the files in the destination".
+
+2. Command Prompt (cmd), then:
+     C:\Xilinx\2025.2\Vitis\settings64.bat
+     cd /d C:\eecs298\hls
+
+3. Quick check (1-2 minutes):
+     scripts\run_converter_win.bat matmul_x1
+   Success = "=== matmul_x1 csim ok" and "=== matmul_x1 csynth ok".
+   If it says FAILED, stop and send a photo of the last ~40 lines.
+
+4. Full run (matmul and conv2d at x1/x2/x4/x8, C simulation + synthesis, no co-sim):
+     scripts\run_converter_win.bat
+
+5. Bring back only C:\eecs298\hls\results\vitis_2025.2_converter\
+   (zip it, Google Drive, put it in ~/projects/cuda-vitis-eecs298/hls/results/ on the Mac).

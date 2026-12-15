@@ -1,0 +1,10 @@
+Vitis 2026.1 C simulation (vitis-run --mode hls), crystalcove, 1 Dec 2026
+Converter output (mod_ir.rb + insert_call.rb main.cpp) vs hls/baseline, bit-exact compare
+matmul unroll=1: matmul bit_exact=256/256 c[0]: converter=0.370364 baseline=0.370364 | INFO: [SIM 211-1] CSim done with 0 errors.
+matmul unroll=2: matmul bit_exact=256/256 c[0]: converter=0.370364 baseline=0.370364 | INFO: [SIM 211-1] CSim done with 0 errors.
+matmul unroll=4: matmul bit_exact=256/256 c[0]: converter=0.370364 baseline=0.370364 | INFO: [SIM 211-1] CSim done with 0 errors.
+matmul unroll=8: matmul bit_exact=256/256 c[0]: converter=0.370364 baseline=0.370364 | INFO: [SIM 211-1] CSim done with 0 errors.
+conv2d unroll=1: conv2d bit_exact=8192/8192 out[0]: converter=0.590648 baseline=0.590648 | INFO: [SIM 211-1] CSim done with 0 errors.
+conv2d unroll=2: conv2d bit_exact=8192/8192 out[0]: converter=0.590648 baseline=0.590648 | INFO: [SIM 211-1] CSim done with 0 errors.
+conv2d unroll=4: conv2d bit_exact=8192/8192 out[0]: converter=0.590648 baseline=0.590648 | INFO: [SIM 211-1] CSim done with 0 errors.
+conv2d unroll=8: conv2d bit_exact=8192/8192 out[0]: converter=0.590648 baseline=0.590648 | INFO: [SIM 211-1] CSim done with 0 errors.

@@ -1,0 +1,235 @@
+
+
+================================================================
+== Synthesis Summary Report of 'matmul'
+================================================================
++ General Information: 
+    * Date:           Fri Nov 27 19:59:54 2026
+    * Version:        2025.2 (Build 6295257 on Nov 12 2025)
+    * Project:        matmul
+    * Solution:       baseline (Vivado IP Flow Target)
+    * Product family: zynquplus
+    * Target device:  xck26-sfvc784-2LV-c
+    
+
+* Performance & Resource Estimates: 
++--------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+--------+---------+-----------+-----------+-----+
+|                Modules               | Issue|               | Iteration|         | Trip |          |       Latency       |      |        |         |           |           |     |
+|                & Loops               | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|    (ns)   | Slack|  BRAM  |   DSP   |     FF    |    LUT    | URAM|
++--------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+--------+---------+-----------+-----------+-----+
+|+ matmul                              |     -|              -|         -|     6820|     -|        no|     6819|  3.410e+04|  0.00|  9 (3%)|  20 (1%)|  5539 (2%)|  5334 (4%)|    -|
+| + matmul_Pipeline_LOAD_ROW_LOAD_COL  |     -|              -|         -|        -|     -|       yes|      259|  1.295e+03|  0.00|       -|        -|   91 (~0%)|  175 (~0%)|    -|
+|  o LOAD_ROW_LOAD_COL                 |     -|              -|         3|        1|   256|       yes|      257|  1.285e+03|  3.65|       -|        -|          -|          -|    -|
+| o ROW                                |     -|              -|       409|        -|    16|        no|     6544|  3.272e+04|  3.65|       -|        -|          -|          -|    -|
+|  + matmul_Pipeline_INIT              |     -|              -|         -|        -|     -|       yes|       18|     90.000|  1.76|       -|        -|    7 (~0%)|   52 (~0%)|    -|
+|   o INIT                             |     -|              -|         1|        1|    16|       yes|       16|     80.000|  3.65|       -|        -|          -|          -|    -|
+|  + matmul_Pipeline_STORE             |     -|              -|         -|        -|     -|       yes|       19|     95.000|  0.00|       -|        -|   44 (~0%)|   94 (~0%)|    -|
+|   o STORE                            |     -|              -|         3|        1|    16|       yes|       17|     85.000|  3.65|       -|        -|          -|          -|    -|
+|  o TERM                              |     -|              -|        23|        -|    16|        no|      368|  1.840e+03|  3.65|       -|        -|          -|          -|    -|
+|   + matmul_Pipeline_COL              |     -|              -|         -|        -|     -|       yes|       20|    100.000|  0.20|       -|  20 (1%)|  2666 (1%)|  1754 (1%)|    -|
+|    o COL                             |     -|              -|        16|        1|     4|       yes|       18|     90.000|  3.65|       -|        -|          -|          -|    -|
++--------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+--------+---------+-----------+-----------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+------------+---------------+---------+--------+-------------------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Read/Write | Data Width | Address Width | Latency | Offset | Offset Interfaces | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             |            | (SW->HW)   |               |         |        |                   |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+------------+---------------+---------+--------+-------------------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | READ_ONLY  | 32 -> 32   | 64            | 0       | slave  | s_axi_control     | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
+| m_axi_gmem1 | READ_ONLY  | 32 -> 32   | 64            | 0       | slave  | s_axi_control     | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
+| m_axi_gmem2 | WRITE_ONLY | 32 -> 32   | 64            | 0       | slave  | s_axi_control     | 0        | 0         | 16           | 16           | 16          | 16          |                   |
++-------------+------------+------------+---------------+---------+--------+-------------------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+----------------+
+| Interface     | Data Width | Address Width | Offset | Register | Data Interface |
++---------------+------------+---------------+--------+----------+----------------+
+| s_axi_control | 32         | 6             | 16     | 0        | m_axi_gmem2    |
++---------------+------------+---------------+--------+----------+----------------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | a_1      | 0x10   | 32    | W      | Data signal of a                 |                                                                      |
+| s_axi_control | a_2      | 0x14   | 32    | W      | Data signal of a                 |                                                                      |
+| s_axi_control | b_1      | 0x1c   | 32    | W      | Data signal of b                 |                                                                      |
+| s_axi_control | b_2      | 0x20   | 32    | W      | Data signal of b                 |                                                                      |
+| s_axi_control | c_1      | 0x28   | 32    | W      | Data signal of c                 |                                                                      |
+| s_axi_control | c_2      | 0x2c   | 32    | W      | Data signal of c                 |                                                                      |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+---------------+
+| Argument | Direction | Datatype      |
++----------+-----------+---------------+
+| a        | in        | float const * |
+| b        | in        | float const * |
+| c        | out       | float*        |
++----------+-----------+---------------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+-------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                       |
++----------+---------------+-----------+----------+-------------------------------+
+| a        | m_axi_gmem0   | interface |          | channel=0                     |
+| a        | s_axi_control | register  | offset   | name=a_1 offset=0x10 range=32 |
+| a        | s_axi_control | register  | offset   | name=a_2 offset=0x14 range=32 |
+| b        | m_axi_gmem1   | interface |          | channel=0                     |
+| b        | s_axi_control | register  | offset   | name=b_1 offset=0x1c range=32 |
+| b        | s_axi_control | register  | offset   | name=b_2 offset=0x20 range=32 |
+| c        | m_axi_gmem2   | interface |          | channel=0                     |
+| c        | s_axi_control | register  | offset   | name=c_1 offset=0x28 range=32 |
+| c        | s_axi_control | register  | offset   | name=c_2 offset=0x2c range=32 |
++----------+---------------+-----------+----------+-------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+--------+-------+----------+---------------------+
+| HW Interface | Direction | Length | Width | Loop     | Loop Location       |
++--------------+-----------+--------+-------+----------+---------------------+
+| m_axi_gmem0  | read      | 256    | 32    | LOAD_ROW | src/matmul.cpp:20:5 |
+| m_axi_gmem1  | read      | 256    | 32    | LOAD_ROW | src/matmul.cpp:20:5 |
+| m_axi_gmem2  | write     | 256    | 32    | ROW      | src/matmul.cpp:32:5 |
++--------------+-----------+--------+-------+----------+---------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+----------------------+-----------+--------------+--------+----------+---------------------+------------+---------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location      | Direction | Burst Status | Length | Loop     | Loop Location       | Resolution | Problem                                                                                                 |
++--------------+----------+----------------------+-----------+--------------+--------+----------+---------------------+------------+---------------------------------------------------------------------------------------------------------+
+| m_axi_gmem0  | a        | src/matmul.cpp:24:27 | read      | Widen Fail   |        | LOAD_COL | src/matmul.cpp:22:9 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem0  | a        | src/matmul.cpp:24:27 | read      | Inferred     | 256    | LOAD_ROW | src/matmul.cpp:20:5 |            |                                                                                                         |
+| m_axi_gmem1  | b        | src/matmul.cpp:25:27 | read      | Widen Fail   |        | LOAD_COL | src/matmul.cpp:22:9 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem1  | b        | src/matmul.cpp:25:27 | read      | Inferred     | 256    | LOAD_ROW | src/matmul.cpp:20:5 |            |                                                                                                         |
+| m_axi_gmem2  | c        | src/matmul.cpp:61:33 | write     | Widen Fail   |        | STORE    | src/matmul.cpp:59:9 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem2  | c        | src/matmul.cpp:61:33 | write     | Inferred     | 256    | ROW      | src/matmul.cpp:32:5 |            |                                                                                                         |
++--------------+----------+----------------------+-----------+--------------+--------+----------+---------------------+------------+---------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| Name                                  | DSP | Pragma | Variable      | Op        | Impl                     | Latency |
++---------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| + matmul                              | 20  |        |               |           |                          |         |
+|   icmp_ln32_fu_330_p2                 |     |        | icmp_ln32     | seteq     | auto                     | 0       |
+|   add_ln32_fu_336_p2                  |     |        | add_ln32      | add       | fabric                   | 0       |
+|   icmp_ln43_fu_353_p2                 |     |        | icmp_ln43     | seteq     | auto                     | 0       |
+|   add_ln43_fu_359_p2                  |     |        | add_ln43      | add       | fabric                   | 0       |
+|   add_ln44_fu_373_p2                  |     |        | add_ln44      | add       | fabric                   | 0       |
+|  + matmul_Pipeline_LOAD_ROW_LOAD_COL  | 0   |        |               |           |                          |         |
+|    icmp_ln20_fu_215_p2                |     |        | icmp_ln20     | seteq     | auto                     | 0       |
+|    add_ln20_1_fu_221_p2               |     |        | add_ln20_1    | add       | fabric                   | 0       |
+|    add_ln20_fu_250_p2                 |     |        | add_ln20      | add       | fabric                   | 0       |
+|    icmp_ln22_fu_256_p2                |     |        | icmp_ln22     | seteq     | auto                     | 0       |
+|    select_ln20_fu_262_p3              |     |        | select_ln20   | select    | auto_sel                 | 0       |
+|    select_ln20_1_fu_270_p3            |     |        | select_ln20_1 | select    | auto_sel                 | 0       |
+|    add_ln24_fu_294_p2                 |     |        | add_ln24      | add       | fabric                   | 0       |
+|    add_ln22_fu_356_p2                 |     |        | add_ln22      | add       | fabric                   | 0       |
+|  + matmul_Pipeline_INIT               | 0   |        |               |           |                          |         |
+|    icmp_ln37_fu_116_p2                |     |        | icmp_ln37     | seteq     | auto                     | 0       |
+|    add_ln37_fu_122_p2                 |     |        | add_ln37      | add       | fabric                   | 0       |
+|  + matmul_Pipeline_STORE              | 0   |        |               |           |                          |         |
+|    icmp_ln59_fu_160_p2                |     |        | icmp_ln59     | seteq     | auto                     | 0       |
+|    add_ln59_fu_166_p2                 |     |        | add_ln59      | add       | fabric                   | 0       |
+|    sparsemux_9_2_32_1_1_U34           |     |        | tmp           | sparsemux | compactencoding_dontcare | 0       |
+|  + matmul_Pipeline_COL                | 20  |        |               |           |                          |         |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U18  | 3   |        | mul           | fmul      | maxdsp                   | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U14 | 2   |        | add           | fadd      | fulldsp                  | 7       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U19  | 3   |        | mul52_1       | fmul      | maxdsp                   | 4       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U20  | 3   |        | mul52_2       | fmul      | maxdsp                   | 4       |
+|    fmul_32ns_32ns_32_5_max_dsp_1_U21  | 3   |        | mul52_3       | fmul      | maxdsp                   | 4       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U15 | 2   |        | add55_1       | fadd      | fulldsp                  | 7       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U16 | 2   |        | add55_2       | fadd      | fulldsp                  | 7       |
+|    fadd_32ns_32ns_32_8_full_dsp_1_U17 | 2   |        | add55_3       | fadd      | fulldsp                  | 7       |
+|    add_ln47_fu_270_p2                 |     |        | add_ln47      | add       | fabric                   | 0       |
++---------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------+--------------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name              | Usage        | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                   |              |           |      |      |        |          |      |         | Banks            |
++-------------------+--------------+-----------+------+------+--------+----------+------+---------+------------------+
+| + matmul          |              |           | 9    | 0    |        |          |      |         |                  |
+|   control_s_axi_U | interface    | s_axilite |      |      |        |          |      |         |                  |
+|   gmem0_m_axi_U   | interface    | m_axi     | 2    |      |        |          |      |         |                  |
+|   gmem1_m_axi_U   | interface    | m_axi     | 2    |      |        |          |      |         |                  |
+|   gmem2_m_axi_U   | interface    | m_axi     |      |      |        |          |      |         |                  |
+|   a_buf_U         | ram_1p array |           | 1    |      |        | a_buf    | auto | 1       | 32, 256, 1       |
+|   b_buf_U         | ram_1p array |           | 2    |      |        | b_buf    | auto | 1       | 32, 64, 1        |
+|   b_buf_1_U       | ram_1p array |           | 2    |      |        | b_buf_1  | auto | 1       | 32, 64, 1        |
+|   b_buf_2_U       | ram_1p array |           | 2    |      |        | b_buf_2  | auto | 1       | 32, 64, 1        |
+|   b_buf_3_U       | ram_1p array |           | 2    |      |        | b_buf_3  | auto | 1       | 32, 64, 1        |
+|   acc_U           | ram_2p array |           |      |      |        | acc      | auto | 1       | 32, 4, 1         |
+|   acc_1_U         | ram_2p array |           |      |      |        | acc_1    | auto | 1       | 32, 4, 1         |
+|   acc_2_U         | ram_2p array |           |      |      |        | acc_2    | auto | 1       | 32, 4, 1         |
+|   acc_3_U         | ram_2p array |           |      |      |        | acc_3    | auto | 1       | 32, 4, 1         |
++-------------------+--------------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++--------------+---------+-------------------------------------------------------------------+----------------------------+
+| Type         | Options | Location                                                          | Inferred From              |
++--------------+---------+-------------------------------------------------------------------+----------------------------+
+| LOOP_FLATTEN |         | loop LOAD_ROW (src/matmul.cpp:20:5) in matmul (src/matmul.cpp:20) | pipeline src/matmul.cpp:23 |
++--------------+---------+-------------------------------------------------------------------+----------------------------+
+
+* Valid Pragma Syntax
++-----------------+-------------------------------------------------------+-------------------------------+
+| Type            | Options                                               | Location                      |
++-----------------+-------------------------------------------------------+-------------------------------+
+| INTERFACE       | mode=m_axi port=a offset=slave bundle=gmem0 depth=256 | in matmul (src/matmul.cpp:7)  |
+| INTERFACE       | mode=m_axi port=b offset=slave bundle=gmem1 depth=256 | in matmul (src/matmul.cpp:8)  |
+| INTERFACE       | mode=m_axi port=c offset=slave bundle=gmem2 depth=256 | in matmul (src/matmul.cpp:9)  |
+| INTERFACE       | mode=s_axilite port=a bundle=control                  | in matmul (src/matmul.cpp:10) |
+| INTERFACE       | mode=s_axilite port=b bundle=control                  | in matmul (src/matmul.cpp:11) |
+| INTERFACE       | mode=s_axilite port=c bundle=control                  | in matmul (src/matmul.cpp:12) |
+| INTERFACE       | mode=s_axilite port=return bundle=control             | in matmul (src/matmul.cpp:13) |
+| ARRAY_PARTITION | variable=b_buf type=cyclic factor=4 dim=2             | in matmul (src/matmul.cpp:17) |
+| PIPELINE        | ii=1                                                  | in matmul (src/matmul.cpp:23) |
+| ARRAY_PARTITION | variable=acc type=cyclic factor=4                     | in matmul (src/matmul.cpp:34) |
+| PIPELINE        | ii=1                                                  | in matmul (src/matmul.cpp:38) |
+| LOOP_FLATTEN    | off                                                   | in matmul (src/matmul.cpp:50) |
+| PIPELINE        | ii=1                                                  | in matmul (src/matmul.cpp:51) |
+| DEPENDENCE      | variable=acc type=inter false                         | in matmul (src/matmul.cpp:52) |
+| UNROLL          | factor=4                                              | in matmul (src/matmul.cpp:53) |
+| PIPELINE        | ii=1                                                  | in matmul (src/matmul.cpp:60) |
++-----------------+-------------------------------------------------------+-------------------------------+
+
+

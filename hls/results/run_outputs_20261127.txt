@@ -1,0 +1,1125 @@
+HLS baseline and CUDA-HLS converter: run outputs, 27 November 2026
+Source: master at dd1cdc5. Server: crystalcove.eecs.uci.edu, Vitis 2026.1. Local: Apple clang version 21.0.0 (clang-2100.4.1.1).
+Sections: A-E from the server, F-G from the local Mac, H the scratch files used, I the 19 Nov C simulation lines for comparison.
+
+==================================================================
+A. Vitis 2026.1 C simulation of the baseline blocks and unroll variants (crystalcove, 27 Nov 2026)
+==================================================================
+Status (name exit-code):
+ALL_DONE
+axpy 0
+conv2d 0
+matmul 0
+unroll_axpy_unroll_x1 0
+unroll_axpy_unroll_x2 0
+unroll_axpy_unroll_x4 0
+unroll_axpy_unroll_x8 0
+unroll_axpy_x1 0
+unroll_axpy_x2 0
+unroll_axpy_x4 0
+unroll_axpy_x8 0
+unroll_conv2d_x1 0
+unroll_conv2d_x2 0
+unroll_conv2d_x4 0
+unroll_conv2d_x8 0
+unroll_matmul_x1 0
+unroll_matmul_x2 0
+unroll_matmul_x4 0
+unroll_matmul_x8 0
+
+----- axpy.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/axpy/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/axpy/p'.
+INFO: [HLS 200-1510] Running: set_top axpy 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/axpy/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../hls/baseline/axpy/axpy_tb.cpp in debug mode
+   Compiling ../../../../../../hls/baseline/axpy/axpy.cpp in debug mode
+   Generating csim.exe
+axpy: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.47 seconds. Total CPU system time: 2.17 seconds. Total elapsed time: 11.5 seconds; peak allocated memory: 134.902 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- conv2d.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/conv2d/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/conv2d/p'.
+INFO: [HLS 200-1510] Running: set_top conv2d 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/conv2d/conv2d.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/conv2d 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/conv2d/conv2d.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/conv2d/conv2d_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/conv2d 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/conv2d/conv2d_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/conv2d/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../hls/baseline/conv2d/conv2d_tb.cpp in debug mode
+   Compiling ../../../../../../hls/baseline/conv2d/conv2d.cpp in debug mode
+   Generating csim.exe
+conv2d: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.72 seconds. Total CPU system time: 2.47 seconds. Total elapsed time: 12.68 seconds; peak allocated memory: 134.891 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 15s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- matmul.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/matmul/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/matmul/p'.
+INFO: [HLS 200-1510] Running: set_top matmul 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/matmul/matmul.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/matmul 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/matmul/matmul.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/matmul/matmul_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/matmul 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/matmul/matmul_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/matmul/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../hls/baseline/matmul/matmul_tb.cpp in debug mode
+   Compiling ../../../../../../hls/baseline/matmul/matmul.cpp in debug mode
+   Generating csim.exe
+matmul: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.54 seconds. Total CPU system time: 2.43 seconds. Total elapsed time: 12.57 seconds; peak allocated memory: 134.906 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 15s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_axpy_unroll_x1.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x1/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x1/p'.
+INFO: [HLS 200-1510] Running: set_top axpy_unroll 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x1/axpy_unroll/axpy_unroll.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x1/axpy_unroll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x1/axpy_unroll/axpy_unroll.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x1/axpy_unroll/axpy_unroll_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x1/axpy_unroll 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x1/axpy_unroll/axpy_unroll_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x1/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/axpy_unroll_x1/axpy_unroll/axpy_unroll_tb.cpp in debug mode
+   Compiling ../../../../../../src/axpy_unroll_x1/axpy_unroll/axpy_unroll.cpp in debug mode
+   Generating csim.exe
+axpy_unroll: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:03; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 3.81 seconds. Total CPU system time: 2.21 seconds. Total elapsed time: 11.44 seconds; peak allocated memory: 134.863 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_axpy_unroll_x2.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x2/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x2/p'.
+INFO: [HLS 200-1510] Running: set_top axpy_unroll 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x2/axpy_unroll/axpy_unroll.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x2/axpy_unroll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x2/axpy_unroll/axpy_unroll.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x2/axpy_unroll/axpy_unroll_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x2/axpy_unroll 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x2/axpy_unroll/axpy_unroll_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x2/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/axpy_unroll_x2/axpy_unroll/axpy_unroll_tb.cpp in debug mode
+   Compiling ../../../../../../src/axpy_unroll_x2/axpy_unroll/axpy_unroll.cpp in debug mode
+   Generating csim.exe
+axpy_unroll: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.23 seconds. Total CPU system time: 2.4 seconds. Total elapsed time: 10.44 seconds; peak allocated memory: 134.859 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 13s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_axpy_unroll_x4.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x4/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x4/p'.
+INFO: [HLS 200-1510] Running: set_top axpy_unroll 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x4/axpy_unroll/axpy_unroll.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x4/axpy_unroll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x4/axpy_unroll/axpy_unroll.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x4/axpy_unroll/axpy_unroll_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x4/axpy_unroll 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x4/axpy_unroll/axpy_unroll_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x4/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/axpy_unroll_x4/axpy_unroll/axpy_unroll_tb.cpp in debug mode
+   Compiling ../../../../../../src/axpy_unroll_x4/axpy_unroll/axpy_unroll.cpp in debug mode
+   Generating csim.exe
+axpy_unroll: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.61 seconds. Total CPU system time: 2.41 seconds. Total elapsed time: 10.9 seconds; peak allocated memory: 134.879 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_axpy_unroll_x8.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x8/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x8/p'.
+INFO: [HLS 200-1510] Running: set_top axpy_unroll 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x8/axpy_unroll/axpy_unroll.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x8/axpy_unroll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x8/axpy_unroll/axpy_unroll.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x8/axpy_unroll/axpy_unroll_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x8/axpy_unroll 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_unroll_x8/axpy_unroll/axpy_unroll_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_unroll_x8/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/axpy_unroll_x8/axpy_unroll/axpy_unroll_tb.cpp in debug mode
+   Compiling ../../../../../../src/axpy_unroll_x8/axpy_unroll/axpy_unroll.cpp in debug mode
+   Generating csim.exe
+axpy_unroll: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:03; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 3.74 seconds. Total CPU system time: 2.18 seconds. Total elapsed time: 10.9 seconds; peak allocated memory: 134.863 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 13s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_axpy_x1.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x1/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x1/p'.
+INFO: [HLS 200-1510] Running: set_top axpy 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x1/axpy/axpy.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x1/axpy 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x1/axpy/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x1/axpy/axpy_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x1/axpy 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x1/axpy/axpy_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x1/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/axpy_x1/axpy/axpy_tb.cpp in debug mode
+   Compiling ../../../../../../src/axpy_x1/axpy/axpy.cpp in debug mode
+   Generating csim.exe
+axpy: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.28 seconds. Total CPU system time: 2.44 seconds. Total elapsed time: 12.41 seconds; peak allocated memory: 134.902 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 15s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_axpy_x2.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x2/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x2/p'.
+INFO: [HLS 200-1510] Running: set_top axpy 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x2/axpy/axpy.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x2/axpy 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x2/axpy/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x2/axpy/axpy_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x2/axpy 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x2/axpy/axpy_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x2/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/axpy_x2/axpy/axpy_tb.cpp in debug mode
+   Compiling ../../../../../../src/axpy_x2/axpy/axpy.cpp in debug mode
+   Generating csim.exe
+axpy: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.59 seconds. Total CPU system time: 2.47 seconds. Total elapsed time: 12.28 seconds; peak allocated memory: 134.906 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 15s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_axpy_x4.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x4/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x4/p'.
+INFO: [HLS 200-1510] Running: set_top axpy 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x4/axpy/axpy.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x4/axpy 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x4/axpy/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x4/axpy/axpy_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x4/axpy 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x4/axpy/axpy_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x4/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/axpy_x4/axpy/axpy_tb.cpp in debug mode
+   Compiling ../../../../../../src/axpy_x4/axpy/axpy.cpp in debug mode
+   Generating csim.exe
+axpy: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.39 seconds. Total CPU system time: 2.46 seconds. Total elapsed time: 12.13 seconds; peak allocated memory: 134.906 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_axpy_x8.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x8/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x8/p'.
+INFO: [HLS 200-1510] Running: set_top axpy 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x8/axpy/axpy.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x8/axpy 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x8/axpy/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x8/axpy/axpy_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x8/axpy 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/axpy_x8/axpy/axpy_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_axpy_x8/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/axpy_x8/axpy/axpy_tb.cpp in debug mode
+   Compiling ../../../../../../src/axpy_x8/axpy/axpy.cpp in debug mode
+   Generating csim.exe
+axpy: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.6 seconds. Total CPU system time: 2.4 seconds. Total elapsed time: 12.06 seconds; peak allocated memory: 134.906 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_conv2d_x1.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x1/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x1/p'.
+INFO: [HLS 200-1510] Running: set_top conv2d 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x1/conv2d/conv2d.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x1/conv2d 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x1/conv2d/conv2d.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x1/conv2d/conv2d_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x1/conv2d 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x1/conv2d/conv2d_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x1/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/conv2d_x1/conv2d/conv2d_tb.cpp in debug mode
+   Compiling ../../../../../../src/conv2d_x1/conv2d/conv2d.cpp in debug mode
+   Generating csim.exe
+conv2d: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.39 seconds. Total CPU system time: 2.27 seconds. Total elapsed time: 10.66 seconds; peak allocated memory: 134.906 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 13s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_conv2d_x2.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x2/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x2/p'.
+INFO: [HLS 200-1510] Running: set_top conv2d 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x2/conv2d/conv2d.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x2/conv2d 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x2/conv2d/conv2d.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x2/conv2d/conv2d_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x2/conv2d 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x2/conv2d/conv2d_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x2/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/conv2d_x2/conv2d/conv2d_tb.cpp in debug mode
+   Compiling ../../../../../../src/conv2d_x2/conv2d/conv2d.cpp in debug mode
+   Generating csim.exe
+conv2d: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.500 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.78 seconds. Total CPU system time: 2.36 seconds. Total elapsed time: 10.6 seconds; peak allocated memory: 134.930 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 13s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_conv2d_x4.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x4/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x4/p'.
+INFO: [HLS 200-1510] Running: set_top conv2d 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x4/conv2d/conv2d.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x4/conv2d 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x4/conv2d/conv2d.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x4/conv2d/conv2d_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x4/conv2d 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x4/conv2d/conv2d_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x4/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/conv2d_x4/conv2d/conv2d_tb.cpp in debug mode
+   Compiling ../../../../../../src/conv2d_x4/conv2d/conv2d.cpp in debug mode
+   Generating csim.exe
+conv2d: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:03; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.32 seconds. Total CPU system time: 2.23 seconds. Total elapsed time: 11.58 seconds; peak allocated memory: 134.906 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_conv2d_x8.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x8/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x8/p'.
+INFO: [HLS 200-1510] Running: set_top conv2d 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x8/conv2d/conv2d.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x8/conv2d 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x8/conv2d/conv2d.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x8/conv2d/conv2d_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x8/conv2d 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/conv2d_x8/conv2d/conv2d_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_conv2d_x8/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/conv2d_x8/conv2d/conv2d_tb.cpp in debug mode
+   Compiling ../../../../../../src/conv2d_x8/conv2d/conv2d.cpp in debug mode
+   Generating csim.exe
+conv2d: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.31 seconds. Total CPU system time: 2.18 seconds. Total elapsed time: 11.19 seconds; peak allocated memory: 134.906 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 13s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_matmul_x1.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x1/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x1/p'.
+INFO: [HLS 200-1510] Running: set_top matmul 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x1/matmul/matmul.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x1/matmul 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x1/matmul/matmul.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x1/matmul/matmul_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x1/matmul 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x1/matmul/matmul_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x1/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/matmul_x1/matmul/matmul_tb.cpp in debug mode
+   Compiling ../../../../../../src/matmul_x1/matmul/matmul.cpp in debug mode
+   Generating csim.exe
+matmul: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:03; Allocated memory: 0.500 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.11 seconds. Total CPU system time: 2.32 seconds. Total elapsed time: 10.97 seconds; peak allocated memory: 134.930 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 13s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_matmul_x2.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x2/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x2/p'.
+INFO: [HLS 200-1510] Running: set_top matmul 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x2/matmul/matmul.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x2/matmul 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x2/matmul/matmul.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x2/matmul/matmul_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x2/matmul 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x2/matmul/matmul_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x2/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/matmul_x2/matmul/matmul_tb.cpp in debug mode
+   Compiling ../../../../../../src/matmul_x2/matmul/matmul.cpp in debug mode
+   Generating csim.exe
+matmul: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.95 seconds. Total CPU system time: 2.35 seconds. Total elapsed time: 11.25 seconds; peak allocated memory: 134.906 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_matmul_x4.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x4/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x4/p'.
+INFO: [HLS 200-1510] Running: set_top matmul 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x4/matmul/matmul.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x4/matmul 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x4/matmul/matmul.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x4/matmul/matmul_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x4/matmul 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x4/matmul/matmul_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x4/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/matmul_x4/matmul/matmul_tb.cpp in debug mode
+   Compiling ../../../../../../src/matmul_x4/matmul/matmul.cpp in debug mode
+   Generating csim.exe
+matmul: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.53 seconds. Total CPU system time: 2.26 seconds. Total elapsed time: 11.45 seconds; peak allocated memory: 134.902 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- unroll_matmul_x8.log -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x8/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x8/p'.
+INFO: [HLS 200-1510] Running: set_top matmul 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x8/matmul/matmul.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x8/matmul 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x8/matmul/matmul.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x8/matmul/matmul_tb.cpp -cflags -std=c++14 -I/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x8/matmul 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/src/matmul_x8/matmul/matmul_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/work/unroll_matmul_x8/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../src/matmul_x8/matmul/matmul_tb.cpp in debug mode
+   Compiling ../../../../../../src/matmul_x8/matmul/matmul.cpp in debug mode
+   Generating csim.exe
+matmul: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:03; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.13 seconds. Total CPU system time: 2.17 seconds. Total elapsed time: 10.54 seconds; peak allocated memory: 134.906 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 13s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+==================================================================
+B. Vitis 2026.1 C simulation: converter axpy kernel linked against the baseline (crystalcove)
+==================================================================
+Status (bound_unroll exit-code):
+b32_x1 0
+b32_x2 0
+b32_x4 0
+b32_x8 0
+b64_x1 0
+b64_x2 0
+b64_x4 0
+b64_x8 0
+
+----- b32_x1 -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x1/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x1/p'.
+INFO: [HLS 200-1510] Running: set_top __cuda_kernel 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x1/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design -ldflags /users/ugrad/wanak1/eecs298/csim-20261127/conv/k16.o 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../link_shim.cpp in debug mode
+   Compiling ../../../../../../axpy.cpp in debug mode
+   Compiling ../../../../../../cmp_harness.cpp in debug mode
+   Compiling ../../../../../../args_info_fixed.cpp in debug mode
+   Compiling ../../../../../../main.cpp in debug mode
+   Generating csim.exe
+n=32 bit_exact=32/32 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:01; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.15 seconds. Total CPU system time: 3.01 seconds. Total elapsed time: 12.52 seconds; peak allocated memory: 134.922 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 15s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- b32_x2 -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x2/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x2/p'.
+INFO: [HLS 200-1510] Running: set_top __cuda_kernel 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x2/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design -ldflags /users/ugrad/wanak1/eecs298/csim-20261127/conv/k16.o 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../link_shim.cpp in debug mode
+   Compiling ../../../../../../axpy.cpp in debug mode
+   Compiling ../../../../../../cmp_harness.cpp in debug mode
+   Compiling ../../../../../../args_info_fixed.cpp in debug mode
+   Compiling ../../../../../../main.cpp in debug mode
+   Generating csim.exe
+n=32 bit_exact=32/32 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:01; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.16 seconds. Total CPU system time: 2.98 seconds. Total elapsed time: 12.52 seconds; peak allocated memory: 134.859 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 15s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- b32_x4 -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x4/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x4/p'.
+INFO: [HLS 200-1510] Running: set_top __cuda_kernel 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x4/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design -ldflags /users/ugrad/wanak1/eecs298/csim-20261127/conv/k16.o 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../link_shim.cpp in debug mode
+   Compiling ../../../../../../axpy.cpp in debug mode
+   Compiling ../../../../../../cmp_harness.cpp in debug mode
+   Compiling ../../../../../../args_info_fixed.cpp in debug mode
+   Compiling ../../../../../../main.cpp in debug mode
+   Generating csim.exe
+n=32 bit_exact=32/32 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:01; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 3.83 seconds. Total CPU system time: 2.85 seconds. Total elapsed time: 12.15 seconds; peak allocated memory: 134.859 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- b32_x8 -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x8/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x8/p'.
+INFO: [HLS 200-1510] Running: set_top __cuda_kernel 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=32 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b32_x8/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design -ldflags /users/ugrad/wanak1/eecs298/csim-20261127/conv/k16.o 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../link_shim.cpp in debug mode
+   Compiling ../../../../../../axpy.cpp in debug mode
+   Compiling ../../../../../../cmp_harness.cpp in debug mode
+   Compiling ../../../../../../args_info_fixed.cpp in debug mode
+   Compiling ../../../../../../main.cpp in debug mode
+   Generating csim.exe
+n=32 bit_exact=32/32 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:01; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 3.82 seconds. Total CPU system time: 2.88 seconds. Total elapsed time: 12.17 seconds; peak allocated memory: 134.922 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- b64_x1 -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x1/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x1/p'.
+INFO: [HLS 200-1510] Running: set_top __cuda_kernel 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=1 -DKERNEL_ARRAY_PART_FACTOR=1 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x1/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design -ldflags /users/ugrad/wanak1/eecs298/csim-20261127/conv/k16.o 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../link_shim.cpp in debug mode
+   Compiling ../../../../../../axpy.cpp in debug mode
+   Compiling ../../../../../../cmp_harness.cpp in debug mode
+   Compiling ../../../../../../args_info_fixed.cpp in debug mode
+   Compiling ../../../../../../main.cpp in debug mode
+   Generating csim.exe
+n=64 bit_exact=64/64 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:01; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 3.82 seconds. Total CPU system time: 2.89 seconds. Total elapsed time: 12.16 seconds; peak allocated memory: 134.922 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- b64_x2 -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x2/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x2/p'.
+INFO: [HLS 200-1510] Running: set_top __cuda_kernel 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=2 -DKERNEL_ARRAY_PART_FACTOR=2 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x2/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design -ldflags /users/ugrad/wanak1/eecs298/csim-20261127/conv/k16.o 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../link_shim.cpp in debug mode
+   Compiling ../../../../../../axpy.cpp in debug mode
+   Compiling ../../../../../../cmp_harness.cpp in debug mode
+   Compiling ../../../../../../args_info_fixed.cpp in debug mode
+   Compiling ../../../../../../main.cpp in debug mode
+   Generating csim.exe
+n=64 bit_exact=64/64 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:01; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 3.78 seconds. Total CPU system time: 2.93 seconds. Total elapsed time: 12.17 seconds; peak allocated memory: 134.922 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- b64_x4 -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x4/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x4/p'.
+INFO: [HLS 200-1510] Running: set_top __cuda_kernel 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=4 -DKERNEL_ARRAY_PART_FACTOR=4 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x4/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design -ldflags /users/ugrad/wanak1/eecs298/csim-20261127/conv/k16.o 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../link_shim.cpp in debug mode
+   Compiling ../../../../../../axpy.cpp in debug mode
+   Compiling ../../../../../../cmp_harness.cpp in debug mode
+   Compiling ../../../../../../args_info_fixed.cpp in debug mode
+   Compiling ../../../../../../main.cpp in debug mode
+   Generating csim.exe
+n=64 bit_exact=64/64 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:01; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.25 seconds. Total CPU system time: 2.98 seconds. Total elapsed time: 12.57 seconds; peak allocated memory: 134.922 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 15s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+----- b64_x8 -----
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x8/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x8/p'.
+INFO: [HLS 200-1510] Running: set_top __cuda_kernel 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/main.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/args_info_fixed.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/cmp_harness.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp -cflags -std=c++17 -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/include -I/users/ugrad/wanak1/eecs298/csim-20261127/conv/lib/src -I/users/ugrad/wanak1/eecs298/csim-20261127/conv -DFEATURE_NO_PS -DTEST_NO_PS_AXPY -DKERNEL_LOOP_BOUND=64 -DKERNEL_UNROLL_FACTOR=8 -DKERNEL_ARRAY_PART_FACTOR=8 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/link_shim.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/vitis_csim/b64_x8/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: csim_design -ldflags /users/ugrad/wanak1/eecs298/csim-20261127/conv/k16.o 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../../../link_shim.cpp in debug mode
+   Compiling ../../../../../../axpy.cpp in debug mode
+   Compiling ../../../../../../cmp_harness.cpp in debug mode
+   Compiling ../../../../../../args_info_fixed.cpp in debug mode
+   Compiling ../../../../../../main.cpp in debug mode
+   Generating csim.exe
+n=64 bit_exact=64/64 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:01; Allocated memory: 0.496 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.23 seconds. Total CPU system time: 2.98 seconds. Total elapsed time: 12.47 seconds; peak allocated memory: 134.859 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 15s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+
+==================================================================
+C. Converter IR compatibility with Vitis 2026.1 compilers
+==================================================================
+Original IR (axpy_hls_ir.ll):
+-- clang 7 (clang-3.9-csynth):
+conv/axpy_hls_ir.ll:5:43: error: expected ')' at end of argument list
+define dso_local  void @__cuda_kernel(i32 noundef %iterx, ptr noundef %0, ptr noundef %1) alwaysinline #0 {
+                                          ^
+1 error generated.
+-- clang 16:
+conv/axpy_hls_ir.ll:13:3: error: instruction expected to be numbered '%7'
+  %8 = zext i32 %iterx to i64
+  ^
+1 error generated.
+Rewritten IR (axpy_hls_ir_llvm7.ll):
+-- clang 7:
+   exit 0
+-- clang 16:
+   exit 0
+
+==================================================================
+D. Synthesis attempt: baseline axpy (make csynth BLOCK=axpy)
+==================================================================
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/hls/scripts/run_hls.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset axpy 
+WARNING: [HLS 200-2182] The 'axpy' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/hls/build/axpy'.
+INFO: [HLS 200-1510] Running: set_top axpy 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy.cpp -cflags -std=c++14 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy_tb.cpp -cflags -std=c++14 
+INFO: [HLS 200-10] Adding test bench file '/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset baseline 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/hls/build/axpy/baseline'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: set_part xck26-sfvc784-2LV-c 
+ERROR: Vivado Design Suite cannot be launched because a valid license was not found. Visit the Vivado Licensing page to choose and generate the right license.
+ERROR: [HLS 200-1023] Part 'xck26-sfvc784-2LV-c' is not supported. It is either unknown, not installed or does not have an appropriate license.
+command 'create_platform' returned error code
+    while executing
+"source /users/ugrad/wanak1/eecs298/csim-20261127/hls/scripts/run_hls.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel \#0 [list source $tclfile] "
+INFO: [HLS 200-112] Total CPU user time: 3.91 seconds. Total CPU system time: 1.4 seconds. Total elapsed time: 6.5 seconds; peak allocated memory: 135.992 MB.
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+make: *** [Makefile:30: csynth] Error 1
+make csynth BLOCK=axpy exit 2
+
+==================================================================
+E. Synthesis attempt: converter kernel (rewritten IR)
+==================================================================
+Sourcing Tcl script '/users/ugrad/wanak1/eecs298/csim-20261127/conv/synth/run.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset p 
+WARNING: [HLS 200-2182] The 'p' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/synth/p'.
+INFO: [HLS 200-1510] Running: set_top __cuda_kernel 
+INFO: [HLS 200-1510] Running: add_files /users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll 
+INFO: [HLS 200-10] Adding design file '/users/ugrad/wanak1/eecs298/csim-20261127/conv/axpy_hls_ir_llvm7.ll' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset s 
+INFO: [HLS 200-10] Creating and opening solution '/users/ugrad/wanak1/eecs298/csim-20261127/conv/synth/p/s'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1510] Running: set_part xck26-sfvc784-2LV-c 
+ERROR: Vivado Design Suite cannot be launched because a valid license was not found. Visit the Vivado Licensing page to choose and generate the right license.
+ERROR: [HLS 200-1023] Part 'xck26-sfvc784-2LV-c' is not supported. It is either unknown, not installed or does not have an appropriate license.
+command 'create_platform' returned error code
+    while executing
+"source /users/ugrad/wanak1/eecs298/csim-20261127/conv/synth/run.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel \#0 [list source $tclfile] "
+INFO: [HLS 200-112] Total CPU user time: 3.73 seconds. Total CPU system time: 1.38 seconds. Total elapsed time: 6.05 seconds; peak allocated memory: 135.914 MB.
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+converter csynth exit 1
+
+==================================================================
+F. Local C++ tests (make test, make test-asan)
+==================================================================
+c++ -std=c++14 -O1 -g -Wall -Wextra -Werror -Wno-unknown-pragmas -Wno-unused-label -Ibaseline/axpy baseline/axpy/axpy.cpp baseline/axpy/axpy_tb.cpp -o build/axpy_test
+c++ -std=c++14 -O1 -g -Wall -Wextra -Werror -Wno-unknown-pragmas -Wno-unused-label -Ibaseline/matmul baseline/matmul/matmul.cpp baseline/matmul/matmul_tb.cpp -o build/matmul_test
+c++ -std=c++14 -O1 -g -Wall -Wextra -Werror -Wno-unknown-pragmas -Wno-unused-label -Ibaseline/conv2d baseline/conv2d/conv2d.cpp baseline/conv2d/conv2d_tb.cpp -o build/conv2d_test
+axpy: PASS (0 errors)
+matmul: PASS (0 errors)
+conv2d: PASS (0 errors)
+rm -rf build
+axpy: PASS (0 errors)
+matmul: PASS (0 errors)
+conv2d: PASS (0 errors)
+
+==================================================================
+G. Local converter vs baseline (Apple clang, address and UB sanitizers)
+==================================================================
+bound=32 unroll=1: n=32 bit_exact=32/32 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+bound=32 unroll=2: n=32 bit_exact=32/32 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+bound=32 unroll=4: n=32 bit_exact=32/32 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+bound=32 unroll=8: n=32 bit_exact=32/32 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+bound=64 unroll=1: n=64 bit_exact=64/64 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+bound=64 unroll=2: n=64 bit_exact=64/64 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+bound=64 unroll=4: n=64 bit_exact=64/64 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+bound=64 unroll=8: n=64 bit_exact=64/64 first: x=-0.959198 converter=-1.9184 baseline=-1.9184
+
+==================================================================
+H. Scratch files used (not committed to the converter's folder)
+==================================================================
+
+----- upload_ir7.ll -----
+; Converter output (examples/device_main_axpy/axpy_hls_ir.ll) rewritten by hand for LLVM 7 syntax:
+; typed pointers (float*), no noundef, no nuw, values numbered in order. Same instructions otherwise.
+source_filename = "axpy.cu"
+
+define void @__cuda_kernel(i32 %iterx, float*, float*) #0 {
+  %3 = alloca float*, align 8
+  %4 = alloca float*, align 8
+  %5 = alloca float, align 4
+  store float* %0, float** %3, align 8
+  store float* %1, float** %4, align 8
+  store float 2.000000e+00, float* %5, align 4
+  %6 = load float*, float** %3, align 8
+  %7 = zext i32 %iterx to i64
+  %8 = getelementptr inbounds float, float* %6, i64 %7
+  %9 = load float, float* %8, align 4
+  %10 = fmul contract float 2.000000e+00, %9
+  %11 = load float*, float** %4, align 8
+  %12 = zext i32 %iterx to i64
+  %13 = getelementptr inbounds float, float* %11, i64 %12
+  store float %10, float* %13, align 4
+  ret void
+}
+
+attributes #0 = { alwaysinline }
+
+----- args_info_fixed.cpp -----
+// Scratch stand-in for the generated args_info.cpp: same values, field names that match main.cpp.
+#include <cstdint>
+#include <kernel_bounds.h>
+struct __cuda_kernel_args_info { uint8_t num_in; uint8_t num_out; uint32_t in_sizes[MAX_KERNEL_IN_ARGS]; uint32_t out_sizes[MAX_KERNEL_OUT_ARGS]; unsigned out_start_offset(); };
+extern __cuda_kernel_args_info cuda_kernel_args_info;
+void __set_cuda_kernel_args_info() {
+    cuda_kernel_args_info.num_in = 1; cuda_kernel_args_info.num_out = 1;
+    cuda_kernel_args_info.in_sizes[0] = KERNEL_LOOP_BOUND * sizeof(float);
+    cuda_kernel_args_info.out_sizes[0] = KERNEL_LOOP_BOUND * sizeof(float);
+}
+
+----- link_shim.cpp -----
+// Scratch shim: main.cpp declares __cuda_kernel with C++ linkage, the converter IR defines it with C linkage.
+#include <cstdint>
+extern "C" void converter_kernel(uint32_t, float*, float*) __asm__("___cuda_kernel");
+void __cuda_kernel(uint32_t i, float* x, float* y) { converter_kernel(i, x, y); }
+
+----- cmp_harness.cpp -----
+// Runs the baseline axpy on the same inputs and compares with the converter output bit for bit.
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include "axpy.h"
+float cmp_input(uint32_t i) {               // fixed LCG, same as the baseline testbenches
+    uint32_t s = 12345u + i * 2654435761u;
+    s = s * 1664525u + 1013904223u;
+    return (float)((s >> 16) & 0xffff) / 32768.0f - 1.0f;
+}
+void cmp_report(const float* conv, uint32_t n) {
+    static float x[AXPY_MAX_N], base[AXPY_MAX_N];
+    for (uint32_t i = 0; i < n; i++) x[i] = cmp_input(i);
+    axpy(2.0f, x, base, (int)n);
+    unsigned exact = 0;
+    for (uint32_t i = 0; i < n; i++) exact += std::memcmp(&conv[i], &base[i], sizeof(float)) == 0;
+    std::printf("n=%u bit_exact=%u/%u first: x=%g converter=%g baseline=%g\n", n, exact, n, x[0], conv[0], base[0]);
+}
+
+----- lib/src/test/kernel_data/axpy.inc -----
+// Scratch test fill (not part of the repo): same inputs as the baseline comparison.
+{
+    float* x = (float*) kernel_args.in_vals[0];
+    for (uint32_t i = 0; i < KERNEL_LOOP_BOUND; i++) x[i] = cmp_input(i);
+}
+
+----- lib/src/test/result_formatters/axpy.inc -----
+// Scratch result dump (not part of the repo).
+{
+    const float* y = (const float*) kernel_args.out_vals[0];
+    cmp_report(y, KERNEL_LOOP_BOUND);
+}
+
+==================================================================
+I. For comparison: C simulation lines from the 19 Nov 2026 clean rerun (Vitis 2023.1), copied from ~/eecs298/rerun-20261119
+==================================================================
+----- logs/csim.log (baseline blocks) -----
+axpy: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+matmul: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+conv2d: PASS (0 errors)
+INFO: [SIM 211-1] CSim done with 0 errors.
+----- hls/build/sweeps/logs/*_csim.log (unroll variants and converter-shaped axpy) -----
+unroll_axpy_unroll_x1_csim: axpy_unroll: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_axpy_unroll_x2_csim: axpy_unroll: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_axpy_unroll_x4_csim: axpy_unroll: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_axpy_unroll_x8_csim: axpy_unroll: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_axpy_x1_csim: axpy: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_axpy_x2_csim: axpy: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_axpy_x4_csim: axpy: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_axpy_x8_csim: axpy: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_conv2d_x1_csim: conv2d: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_conv2d_x2_csim: conv2d: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_conv2d_x4_csim: conv2d: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_conv2d_x8_csim: conv2d: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_matmul_x1_csim: matmul: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_matmul_x2_csim: matmul: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_matmul_x4_csim: matmul: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.
+unroll_matmul_x8_csim: matmul: PASS (0 errors) | INFO: [SIM 211-1] CSim done with 0 errors.

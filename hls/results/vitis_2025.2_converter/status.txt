@@ -1,0 +1,17 @@
+matmul_x1 csim ok
+matmul_x1 csynth ok
+matmul_x2 csim ok
+matmul_x2 csynth ok
+matmul_x4 csim ok
+matmul_x4 csynth ok
+matmul_x8 csim ok
+matmul_x8 csynth ok
+conv2d_x1 csim ok
+conv2d_x1 csynth ok
+conv2d_x2 csim ok
+conv2d_x2 csynth ok
+conv2d_x4 csim ok
+conv2d_x4 csynth ok
+conv2d_x8 csim ok
+conv2d_x8 csynth ok
+ALL done ok

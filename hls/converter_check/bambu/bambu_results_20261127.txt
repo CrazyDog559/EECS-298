@@ -1,0 +1,89 @@
+Bambu HLS 2024.10 + Verilator 5.028 on crystalcove, 27 November 2026 (hls/converter_check/bambu/run_bambu.sh)
+Same 32 inputs for every design; each testbench checks every output against 2*x exactly.
+
+=================== base ===================
+--- testbench log
+baseline n=32 errors=0
+Results file: results.txt
+Reset active: LOW
+Sim: Testbench returned: 0
+- HLS_output/simulation/bambu_testbench.v:308: Verilog $finish
+--- figures from bambu.log
+  command: /users/ugrad/wanak1/eecs298/tools/squashfs-root/usr/bin/bambu --top-fname=axpy --generate-tb=tb_baseline.cpp --compiler=I386_CLANG16 -O2 --clock-period=5 --tb-param-size=x:128,y:128 --simulate --simulator=VERILATOR axpy.cpp 
+  function __float_mule8m23b_127nih: estimated area 1100, estimated DSPs 3
+  function _Z4axpyfPKfPfi: estimated area 3258, estimated DSPs 0
+  function __float_mule8m23b_127nih: flip-flops 197
+  function _Z4axpyfPKfPfi: flip-flops 709
+  estimated max frequency (MHz): 202.30629148010459
+  estimated max frequency (MHz): 202.30629148010561
+  Total cycles: 332 cycles
+  Average execution: 332 cycles
+
+=================== conv_x1 ===================
+--- testbench log
+converter n=32 errors=0
+Results file: results.txt
+Reset active: LOW
+Sim: Testbench returned: 0
+- HLS_output/simulation/bambu_testbench.v:302: Verilog $finish
+--- figures from bambu.log
+  command: /users/ugrad/wanak1/eecs298/tools/squashfs-root/usr/bin/bambu --top-fname=conv_axpy --generate-tb=tb_converter.c --compiler=I386_CLANG16 -O2 --clock-period=5 --tb-param-size=x:128,y:128 --simulate --simulator=VERILATOR conv_top.c kernel.ll 
+  function __float_mule8m23b_127nih: estimated area 643, estimated DSPs 1
+  function conv_axpy: estimated area 6506, estimated DSPs 0
+  function __float_mule8m23b_127nih: flip-flops 137
+  function conv_axpy: flip-flops 4609
+  estimated max frequency (MHz): 205.73591678387376
+  estimated max frequency (MHz): 205.73591678387422
+  Total cycles: 295 cycles
+  Average execution: 295 cycles
+
+=================== conv_x2 ===================
+--- testbench log
+converter n=32 errors=0
+Results file: results.txt
+Reset active: LOW
+Sim: Testbench returned: 0
+- HLS_output/simulation/bambu_testbench.v:302: Verilog $finish
+--- figures from bambu.log
+  command: /users/ugrad/wanak1/eecs298/tools/squashfs-root/usr/bin/bambu --top-fname=conv_axpy --generate-tb=tb_converter.c --compiler=I386_CLANG16 -O2 --clock-period=5 --tb-param-size=x:128,y:128 --simulate --simulator=VERILATOR conv_top.c kernel.ll 
+  function conv_axpy: estimated area 5314, estimated DSPs 2
+  function conv_axpy: flip-flops 4719
+  estimated max frequency (MHz): 202.41549145034088
+  Total cycles: 199 cycles
+  Average execution: 199 cycles
+
+=================== conv_x4 ===================
+--- testbench log
+converter n=32 errors=0
+Results file: results.txt
+Reset active: LOW
+Sim: Testbench returned: 0
+- HLS_output/simulation/bambu_testbench.v:302: Verilog $finish
+--- figures from bambu.log
+  command: /users/ugrad/wanak1/eecs298/tools/squashfs-root/usr/bin/bambu --top-fname=conv_axpy --generate-tb=tb_converter.c --compiler=I386_CLANG16 -O2 --clock-period=5 --tb-param-size=x:128,y:128 --simulate --simulator=VERILATOR conv_top.c kernel.ll 
+  function __float_mule8m23b_127nih: estimated area 643, estimated DSPs 1
+  function conv_axpy: estimated area 6506, estimated DSPs 0
+  function __float_mule8m23b_127nih: flip-flops 137
+  function conv_axpy: flip-flops 4609
+  estimated max frequency (MHz): 205.73591678387376
+  estimated max frequency (MHz): 205.73591678387422
+  Total cycles: 295 cycles
+  Average execution: 295 cycles
+
+=================== conv_x8 ===================
+--- testbench log
+converter n=32 errors=0
+Results file: results.txt
+Reset active: LOW
+Sim: Testbench returned: 0
+- HLS_output/simulation/bambu_testbench.v:302: Verilog $finish
+--- figures from bambu.log
+  command: /users/ugrad/wanak1/eecs298/tools/squashfs-root/usr/bin/bambu --top-fname=conv_axpy --generate-tb=tb_converter.c --compiler=I386_CLANG16 -O2 --clock-period=5 --tb-param-size=x:128,y:128 --simulate --simulator=VERILATOR conv_top.c kernel.ll 
+  function __float_mule8m23b_127nih: estimated area 643, estimated DSPs 1
+  function conv_axpy: estimated area 6687.6666666666661, estimated DSPs 0
+  function __float_mule8m23b_127nih: flip-flops 137
+  function conv_axpy: flip-flops 5249
+  estimated max frequency (MHz): 205.73591678387376
+  estimated max frequency (MHz): 205.73591678387422
+  Total cycles: 283 cycles
+  Average execution: 283 cycles

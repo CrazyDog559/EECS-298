@@ -1,0 +1,43 @@
+Vitis 2026.1 synthesis attempts on crystalcove, 27 November 2026 (baseline axpy as the test design)
+Every route fails at the license check, before the design is read.
+
+================ t1 ================
+--- run.tcl
+open_project -reset p
+set_top axpy
+add_files /users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy.cpp
+open_solution -reset s
+create_clock -period 5
+csynth_design
+exit
+--- errors
+ERROR: [HLS 200-70] 'csynth_design' failed due to missing target device. Please use command 'set_part' to specify the target device.
+
+================ t2 ================
+--- hls_config.cfg
+part=xck26-sfvc784-2LV-c
+[hls]
+flow_target=vivado
+syn.file=/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy.cpp
+syn.top=axpy
+clock=5
+--- errors
+ERROR: Vivado Design Suite cannot be launched because a valid license was not found. Visit the Vivado Licensing page to choose and generate the right license.
+ERROR: [HLS 200-1023] Part 'xck26-sfvc784-2LV-c' is not supported. It is either unknown, not installed or does not have an appropriate license.
+ERROR: [HLS 200-1912] Problem with config ini entry 'part=xck26-sfvc784-2LV-c' from hls_config.cfg(1): command 'create_platform' returned error code
+ERROR: problem with 'part=xck26-sfvc784-2LV-c' from hls_config.cfg(1): command 'create_platform' returned error code
+
+================ t3 ================
+--- hls_config.cfg
+[hls]
+flow_target=vivado
+syn.file=/users/ugrad/wanak1/eecs298/csim-20261127/hls/baseline/axpy/axpy.cpp
+syn.top=axpy
+clock=5
+--- errors
+ERROR: [vitis-run 60-1520] ***Exception: unrecognised option '--csynth' 
+(t3 used a flag this Vitis version does not have; t2 is the same flow run correctly through v++ -c --mode hls.)
+
+================ earlier the same day ================
+make csynth BLOCK=axpy (Tcl, set_part xck26-sfvc784-2LV-c) and csynth of the rewritten converter IR: same license error, see run_outputs_20261127.txt sections D and E.
+set_part xczu3eg-sbva484-1-e and xc7z020clg400-1: same license error (24 November check).

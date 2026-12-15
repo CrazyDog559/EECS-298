@@ -1,0 +1,14 @@
+num_in_args: 3
+num_out_args: 1
+
+in_sizes:
+  - count: 3072
+    type: float
+  - count: 216
+    type: float
+  - count: 8
+    type: float
+
+out_sizes:
+  - count: 8192
+    type: float

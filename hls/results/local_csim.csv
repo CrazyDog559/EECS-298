@@ -1,0 +1,17 @@
+block,unroll,result,errors
+axpy,1,PASS,0
+axpy,2,PASS,0
+axpy,4,PASS,0
+axpy,8,PASS,0
+matmul,1,PASS,0
+matmul,2,PASS,0
+matmul,4,PASS,0
+matmul,8,PASS,0
+conv2d,1,PASS,0
+conv2d,2,PASS,0
+conv2d,4,PASS,0
+conv2d,8,PASS,0
+axpy_unroll,1,PASS,0
+axpy_unroll,2,PASS,0
+axpy_unroll,4,PASS,0
+axpy_unroll,8,PASS,0

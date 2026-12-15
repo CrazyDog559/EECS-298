@@ -1,0 +1,164 @@
+
+
+================================================================
+== Vitis HLS Report for 'matmul_Pipeline_INIT'
+================================================================
+* Date:           Fri Nov 27 20:02:51 2026
+
+* Version:        2025.2 (Build 6295257 on Nov 12 2025)
+* Project:        matmul
+* Solution:       baseline (Vivado IP Flow Target)
+* Product family: zynquplus
+* Target device:  xck26-sfvc784-2LV-c
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  5.00 ns|  1.893 ns|     1.35 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+-------------------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval |      Pipeline     |
+    |   min   |   max   |    min    |    max    | min | max |        Type       |
+    +---------+---------+-----------+-----------+-----+-----+-------------------+
+    |       18|       18|  90.000 ns|  90.000 ns|    0|    0|  loop pipeline stp|
+    +---------+---------+-----------+-----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |          |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        | Loop Name|   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |- INIT    |       16|       16|         1|          1|          1|    16|       yes|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|      25|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|       -|       -|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       0|      27|    -|
+|Register         |        -|     -|       7|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|       7|      52|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |      288|  1248|  234240|  117120|   64|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------+----------+----+---+----+------------+------------+
+    |    Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------+----------+----+---+----+------------+------------+
+    |add_ln37_fu_192_p2   |         +|   0|  0|  12|           5|           1|
+    |icmp_ln37_fu_186_p2  |      icmp|   0|  0|  13|           5|           6|
+    +---------------------+----------+----+---+----+------------+------------+
+    |Total                |          |   0|  0|  25|          10|           7|
+    +---------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------+----+-----------+-----+-----------+
+    |        Name        | LUT| Input Size| Bits| Total Bits|
+    +--------------------+----+-----------+-----+-----------+
+    |ap_done_int         |   9|          2|    1|          2|
+    |ap_sig_allocacmp_j  |   9|          2|    5|         10|
+    |j_1_fu_62           |   9|          2|    5|         10|
+    +--------------------+----+-----------+-----+-----------+
+    |Total               |  27|          6|   11|         22|
+    +--------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------+---+----+-----+-----------+
+    |     Name    | FF| LUT| Bits| Const Bits|
+    +-------------+---+----+-----+-----------+
+    |ap_CS_fsm    |  1|   0|    1|          0|
+    |ap_done_reg  |  1|   0|    1|          0|
+    |j_1_fu_62    |  5|   0|    5|          0|
+    +-------------+---+----+-----+-----------+
+    |Total        |  7|   0|    7|          0|
+    +-------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------+-----+-----+------------+----------------------+--------------+
+|    RTL Ports   | Dir | Bits|  Protocol  |     Source Object    |    C Type    |
++----------------+-----+-----+------------+----------------------+--------------+
+|ap_clk          |   in|    1|  ap_ctrl_hs|  matmul_Pipeline_INIT|  return value|
+|ap_rst          |   in|    1|  ap_ctrl_hs|  matmul_Pipeline_INIT|  return value|
+|ap_start        |   in|    1|  ap_ctrl_hs|  matmul_Pipeline_INIT|  return value|
+|ap_done         |  out|    1|  ap_ctrl_hs|  matmul_Pipeline_INIT|  return value|
+|ap_idle         |  out|    1|  ap_ctrl_hs|  matmul_Pipeline_INIT|  return value|
+|ap_ready        |  out|    1|  ap_ctrl_hs|  matmul_Pipeline_INIT|  return value|
+|acc_7_address0  |  out|    1|   ap_memory|                 acc_7|         array|
+|acc_7_ce0       |  out|    1|   ap_memory|                 acc_7|         array|
+|acc_7_we0       |  out|    1|   ap_memory|                 acc_7|         array|
+|acc_7_d0        |  out|   32|   ap_memory|                 acc_7|         array|
+|acc_6_address0  |  out|    1|   ap_memory|                 acc_6|         array|
+|acc_6_ce0       |  out|    1|   ap_memory|                 acc_6|         array|
+|acc_6_we0       |  out|    1|   ap_memory|                 acc_6|         array|
+|acc_6_d0        |  out|   32|   ap_memory|                 acc_6|         array|
+|acc_5_address0  |  out|    1|   ap_memory|                 acc_5|         array|
+|acc_5_ce0       |  out|    1|   ap_memory|                 acc_5|         array|
+|acc_5_we0       |  out|    1|   ap_memory|                 acc_5|         array|
+|acc_5_d0        |  out|   32|   ap_memory|                 acc_5|         array|
+|acc_4_address0  |  out|    1|   ap_memory|                 acc_4|         array|
+|acc_4_ce0       |  out|    1|   ap_memory|                 acc_4|         array|
+|acc_4_we0       |  out|    1|   ap_memory|                 acc_4|         array|
+|acc_4_d0        |  out|   32|   ap_memory|                 acc_4|         array|
+|acc_3_address0  |  out|    1|   ap_memory|                 acc_3|         array|
+|acc_3_ce0       |  out|    1|   ap_memory|                 acc_3|         array|
+|acc_3_we0       |  out|    1|   ap_memory|                 acc_3|         array|
+|acc_3_d0        |  out|   32|   ap_memory|                 acc_3|         array|
+|acc_2_address0  |  out|    1|   ap_memory|                 acc_2|         array|
+|acc_2_ce0       |  out|    1|   ap_memory|                 acc_2|         array|
+|acc_2_we0       |  out|    1|   ap_memory|                 acc_2|         array|
+|acc_2_d0        |  out|   32|   ap_memory|                 acc_2|         array|
+|acc_1_address0  |  out|    1|   ap_memory|                 acc_1|         array|
+|acc_1_ce0       |  out|    1|   ap_memory|                 acc_1|         array|
+|acc_1_we0       |  out|    1|   ap_memory|                 acc_1|         array|
+|acc_1_d0        |  out|   32|   ap_memory|                 acc_1|         array|
+|acc_address0    |  out|    1|   ap_memory|                   acc|         array|
+|acc_ce0         |  out|    1|   ap_memory|                   acc|         array|
+|acc_we0         |  out|    1|   ap_memory|                   acc|         array|
+|acc_d0          |  out|   32|   ap_memory|                   acc|         array|
++----------------+-----+-----+------------+----------------------+--------------+
+

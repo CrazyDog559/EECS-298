@@ -1,0 +1,66 @@
+EECS 298 - Converter output on Vitis 2025.2 (Windows), same setup as WINDOWS_STEPS.txt
+=====================================================================================
+
+What this does: synthesizes the CUDA-HLS converter's output for the team's CUDA matmul and
+conv2d (cuda/cnn_blocks/, from the kian-results branch) on the KR260 part at 200 MHz, at
+unroll x1/x2/x4/x8, so it can be compared with the baseline numbers you already have from the
+same Vitis 2025.2 install (results/baseline_vitis_2025.2.csv).
+
+Needs: the same hls folder as before (it must contain baseline\ next to converter_synth\),
+Vitis 2025.2 set up as in WINDOWS_STEPS.txt Step 2.
+
+
+STEP 1 - Put converter_synth into your hls folder
+--------------------------------------------------
+Copy the converter_synth folder into C:\eecs298\hls\ so you have
+    C:\eecs298\hls\baseline\
+    C:\eecs298\hls\converter_synth\
+
+
+STEP 2 - Quick check (a few minutes)
+------------------------------------
+In the Command Prompt with Vitis on the PATH:
+
+    cd /d C:\eecs298\hls
+    converter_synth\scripts\run_converter_win.bat matmul_x1
+
+Success looks like:
+    === matmul_x1 csim ok
+    === matmul_x1 csynth ok
+    === matmul_x1 cosim ok
+
+"csim skipped" / "cosim skipped" means Vitis's clang 16 was not found on Windows. That is OK:
+synthesis still runs and correctness was already checked on Linux (8 of 8 bit-exact).
+If csynth FAILS, send a screenshot of the last ~40 lines and the results folder (Step 4).
+
+
+STEP 3 - Full run
+-----------------
+    converter_synth\scripts\run_converter_win.bat
+
+Runs matmul and conv2d at x1/x2/x4/x8. conv2d co-simulation is the slow part. To skip
+co-simulation and get the synthesis numbers quickly:
+
+    set HLS_STEPS=csim csynth
+    converter_synth\scripts\run_converter_win.bat
+
+
+STEP 4 - Bring the results back
+-------------------------------
+Only this folder matters:
+
+    C:\eecs298\hls\results\vitis_2025.2_converter\
+
+Zip it and put it in the repo at hls/results/vitis_2025.2_converter/. Do NOT bring back
+build_converter_win\.
+
+
+What is being compared
+----------------------
+- Same part (xck26-sfvc784-2LV-c), clock (5 ns), m_axi/s_axilite interface and problem sizes as
+  the baseline. The unroll factor here is the converter's own KERNEL_UNROLL_FACTOR (and array
+  partition factor), the knob the converter exposes.
+- The testbench runs the converter's design and the baseline on the same inputs and fails unless
+  every output matches bit for bit.
+- What was changed from the converter's output, and why, is listed at the top of
+  src/<kernel>/<kernel>_converter_top.cpp and in README.md.

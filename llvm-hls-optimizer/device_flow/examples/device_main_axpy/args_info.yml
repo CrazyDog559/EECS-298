@@ -1,0 +1,10 @@
+num_in_args: 1
+num_out_args: 1
+
+in_sizes:
+  - count: 4
+    type: float
+
+out_sizes:
+  - count: 4
+    type: float

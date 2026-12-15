@@ -1,0 +1,4 @@
+block,cosim_status,cosim_min,cosim_avg,cosim_max
+axpy,Pass,43,462,1247
+matmul,Pass,9368,9373,9388
+conv2d,Pass,360029,360035,360056

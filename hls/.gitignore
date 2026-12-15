@@ -1,0 +1,4 @@
+# The root .gitignore ignores anything named "axpy" (the CUDA binary); keep the HLS kernel directory.
+!baseline/axpy/
+build/
+*.log

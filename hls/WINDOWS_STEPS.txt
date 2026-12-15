@@ -1,0 +1,80 @@
+EECS 298 - Windows (Boot Camp) steps: HLS baseline on Vitis 2025.2
+====================================================================
+
+This folder is self-contained: Andrew's baseline sources (baseline\) plus a runner
+(scripts\run_baseline_win.bat / .tcl). No git, VPN, make, bash or Python needed on Windows.
+
+
+STEP 0 - Get this folder onto Windows
+-------------------------------------
+Copy hls_windows.zip to a USB stick, or upload it to Google Drive / iCloud.com from the Mac
+and download it in Windows. Unzip it somewhere with a short path and NO spaces,
+e.g. C:\eecs298\hls   (Vitis tools dislike spaces and long paths on Windows).
+
+
+STEP 1 - Check that Vitis HLS is installed (not just Vivado)
+------------------------------------------------------------
+Look in your AMD install folder (usually C:\AMDDesignTools\2025.2 or C:\Xilinx\2025.2).
+You need a Vitis folder there containing bin\vitis-run.bat.
+
+  - If there is only a Vivado folder: rerun the AMD installer and add "Vitis" to the
+    install. That is what contains HLS. (Large download - start it early.)
+
+
+STEP 2 - Open a Command Prompt with Vitis on the PATH
+-----------------------------------------------------
+Open "Command Prompt" (not PowerShell) and run the settings script from the Vitis folder,
+adjusting the path to your install:
+
+    C:\AMDDesignTools\2025.2\Vitis\settings64.bat
+
+Check it worked:
+
+    where vitis-run
+
+It should print a path. Keep this same Command Prompt window open for the next steps.
+
+
+STEP 3 - Quick check (about 5 minutes)
+--------------------------------------
+    cd /d C:\eecs298\hls
+    scripts\run_baseline_win.bat matmul_x1
+
+What success looks like, at the end:
+    === matmul_x1 csim ok
+    === matmul_x1 csynth ok
+    === matmul_x1 cosim ok
+
+This proves Vitis 2025.2 can synthesize for the K26 part (xck26-sfvc784-2LV-c) with no
+license. If it fails, take a photo/screenshot of the last ~40 lines of the window and
+bring back the whole results\ folder (Step 5). It holds status.txt and the Vitis log.
+
+
+STEP 4 - Full baseline run (roughly 30-90 minutes, mostly conv2d co-simulation)
+-------------------------------------------------------------------------------
+    scripts\run_baseline_win.bat
+
+This runs, at 200 MHz on the K26 part, with C simulation + synthesis + co-simulation:
+    axpy x1, matmul x1/x2/x4/x8, conv2d x1/x2/x4/x8
+The unroll variants are made with exactly the same edits as Andrew's make_unroll.py,
+so they line up with his 2023.1 unroll sweep.
+
+You can leave it running. It keeps going if one run fails and records it in status.txt.
+
+
+STEP 5 - Bring the results back to the Mac
+------------------------------------------
+Only this folder matters:
+
+    C:\eecs298\hls\results\vitis_2025.2\
+
+Zip it and move it back the same way as Step 0. Do NOT bring back build_win\ (it is large).
+On the Mac, put it in the repo at hls/results/vitis_2025.2/ - Claude reads it from there
+and builds the comparison tables and figures.
+
+
+LATER - Generated designs
+-------------------------
+Once the converter has produced main.cpp + .ll files for matmul and conv2d (on
+crystalcove), there will be a second script for synthesizing those the same way.
+Same Command Prompt setup (Step 2), same results folder.

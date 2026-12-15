@@ -1,0 +1,5 @@
+unroll,csim_pass,estimated_ns,latency_best,latency_worst,load_cycles,compute_cycles,store_cycles,BRAM_18K,DSP,FF,LUT
+1,yes,3.650,129,129,35,40,35,10,3,2389,2403
+2,yes,3.650,113,113,35,24,35,8,6,2729,2649
+4,yes,3.650,105,105,35,16,35,8,12,3287,3098
+8,yes,3.650,99,99,35,11,34,8,24,4972,3877

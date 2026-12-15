@@ -1,0 +1,4 @@
+block,part,target_ns,estimated_ns,latency_best,latency_worst,interval_min,interval_max,BRAM_18K,DSP,FF,LUT,URAM
+axpy,xck26-sfvc784-2LV-c,5.00,3.650,22,1045,23,1046,8,3,2536,2314,0
+conv2d,xck26-sfvc784-2LV-c,5.00,3.650,372923,372923,372924,372924,23,5,4233,4477,0
+matmul,xck26-sfvc784-2LV-c,5.00,3.650,9891,9891,9892,9892,14,5,3890,3862,0
